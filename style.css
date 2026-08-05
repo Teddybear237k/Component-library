@@ -818,8 +818,11 @@ button {
 }
 
 @keyframes spin {
+  from {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
   to {
-    transform: rotate(360deg);
+    transform: translate(-50%, -50%) rotate(360deg);
   }
 }
 
@@ -863,13 +866,15 @@ button {
     position: relative;
     min-width: 0;
     min-height: auto;
-    padding: 1rem 0.75rem 0.85rem;
+    padding: 2.2rem 0.75rem 0.85rem;
+    display: grid;
+    place-items: start center;
   }
 
   .matrix-cell[data-state]::before {
     content: attr(data-state);
     position: absolute;
-    top: 0.5rem;
+    top: 0.75rem;
     left: 0.75rem;
     font-size: 0.65rem;
     font-weight: 700;
