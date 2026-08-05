@@ -1,30 +1,48 @@
-#Component library sheet
+# Component library sheet
 
-## The challenge
+## Overview
 
-Build a component library page. Buttons in three variants (primary, secondary, ghost) and three
-sizes. Text input, textarea, select, checkbox, radio, toggle switch. Badge. Tooltip. Every single one of them in every single state.
+I built a component library page that shows every component in every state. It includes:
 
-### Built with
+- buttons in three variants: primary, secondary, and ghost
+- three button sizes: small, medium, and large
+- text input, textarea, select, checkbox, radio, and toggle switch
+- badge and tooltip examples
+- all states: default, hover, focus-visible, active, disabled, loading, and error
+
+## Built with
 
 - HTML
 - CSS
 
+## Ratios used
 
-### What I learned
+I kept the design grounded in a simple scale so it stayed consistent. The page uses a 1rem base, button heights from 2.4rem to 3.2rem, and padding steps of 0.25rem to 0.35rem. Most corners and cards use an 18px radius, inputs use 14px, and the responsive grid switches from a wide 8-column layout to a compact 2-column layout on mobile.
 
-I spent time reading on different states of buttons, I never though it will take me time to understand how each of those different states functions. I've already design buttons before but never a complete library on my own it's actually very new and fascinating to me how all this stuff works. I also learned about prefered-reduced-motion which I never heard of before yesterday and I couldn't implement it yet so I preferred learning it better before including it in my work. I tried to design the whole page to look as good as possible with IBM Plex Sans/Mono and Space Grotesk which I think are very good fonts for the design. I also spent a lot of time reading on WCAG (Web Content Accessibility Guidelines) and it's 4 principles: perceivable,operable,understandable and robust which I tried implementing here. I also included a custom table with the contrast audit. Imade use of transform and opacity for my animations as asked. I respected the semantics too(I hope). At the end of the day I learn pretty much all the different states of the requirements.
+## What I learned
 
-### Continued development
+I learned how much detail is involved in a complete component library. I had built buttons before, but this project made me think through hover, focus, active, disabled, loading, and error states for every component.
 
-I need to better my knowledge on prefered-reduced-motion which I tried implenting but it didn't work well and also almost everything about WCAG is completely new to me especially for the color pairs.
+I also learned more about accessibility and animation best practices:
 
-### Useful resources
+- custom focus styling instead of just `outline`
+- `prefers-reduced-motion` support
+- using transform and opacity only for motion
+- semantic HTML for form controls and button states
 
-[https://developer.mozilla.org/en-US/docs/Web/Accessibility/Guides/Understanding_WCAG]
-[https://w3c.github.io/wcag/guidelines/22/]
-[https://css-tricks.com/almanac/rules/m/media/prefers-reduced-motion/]
-[https://www.joshwcomeau.com/animation/css-transitions/]
+I rebuilt the page from scratch during the process to improve the layout and responsive behavior. The current version now handles mobile layout better and keeps the loading spinners and tooltips behaving correctly.
 
-### UPDATE
-Reconstruted the site from scratch with a new design
+## Continued development
+
+I want to keep improving the accessibility and mobile experience:
+
+- refine WCAG contrast across all component states
+- polish mobile spacing and label layout
+- make tooltip interactions even clearer on touch and keyboard
+
+## Useful resources
+
+- https://developer.mozilla.org/en-US/docs/Web/Accessibility/Guides/Understanding_WCAG
+- https://w3c.github.io/wcag/guidelines/22/
+- https://css-tricks.com/almanac/rules/m/media/prefers-reduced-motion/
+- https://www.joshwcomeau.com/animation/css-transitions/
