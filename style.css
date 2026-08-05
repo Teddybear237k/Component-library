@@ -176,6 +176,8 @@ main {
   width: 100%;
   min-width: 1400px;
   overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-gutter: stable both-edges;
 }
 
 .matrix-heading,
@@ -352,18 +354,20 @@ button {
 .btn-primary.hover,
 .btn-primary:hover {
   background: #2b2991;
+  box-shadow: 0 12px 24px rgba(55, 48, 163, 0.12);
 }
 
 .btn-secondary.hover,
 .btn-secondary:hover {
   background: #f5f4ee;
-  border-color: #a9a48f;
+  border-color: #8f8b7c;
+  box-shadow: inset 0 0 0 1px rgba(55, 48, 163, 0.08);
 }
 
 .btn-ghost.hover,
 .btn-ghost:hover {
-  background: rgba(55, 48, 163, 0.08);
-  border-color: rgba(55, 48, 163, 0.2);
+  background: rgba(55, 48, 163, 0.12);
+  border-color: rgba(55, 48, 163, 0.35);
 }
 
 .btn.active,
@@ -409,7 +413,8 @@ button {
   position: absolute;
   left: 50%;
   top: 50%;
-  transform: translate(-50%, -50%);
+  transform: translate(-50%, -50%) rotate(0deg);
+  transform-origin: center;
   width: 1rem;
   height: 1rem;
   border: 2px solid rgba(255, 255, 255, 0.7);
@@ -485,8 +490,9 @@ button {
 .field.hover textarea,
 .field.hover select {
   transform: translateY(-1px);
-  border-color: #b3b0a3;
+  border-color: #9f9b8b;
   background: #fbfbfa;
+  box-shadow: inset 0 0 0 1px rgba(55, 48, 163, 0.06);
 }
 
 .field.active input,
@@ -494,6 +500,7 @@ button {
 .field.active select {
   transform: translateY(1px) scale(0.99);
   background: #f4f3ee;
+  border-color: #8f8b7c;
 }
 
 .field.focus-visible::before {
@@ -504,6 +511,7 @@ button {
 .field.focus-visible textarea,
 .field.focus-visible select {
   border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(55, 48, 163, 0.08);
 }
 
 .field.disabled,
@@ -524,7 +532,8 @@ button {
   top: 50%;
   width: 1rem;
   height: 1rem;
-  transform: translateY(-50%);
+  transform: translateY(-50%) rotate(0deg);
+  transform-origin: center;
   border: 2px solid rgba(55, 48, 163, 0.35);
   border-top-color: transparent;
   border-radius: 50%;
@@ -606,11 +615,14 @@ button {
 .control.hover {
   transform: translateY(-1px);
   background: #f8f7f3;
-  border-color: #c7c4bc;
+  border-color: #b3b0a3;
+  box-shadow: inset 0 0 0 1px rgba(55, 48, 163, 0.08);
 }
 
 .control.active {
   transform: translateY(1px) scale(0.99);
+  background: #f4f3ee;
+  border-color: #a9a48f;
 }
 
 .control.error {
@@ -625,12 +637,15 @@ button {
   border-radius: 50%;
 }
 
-.toggle {
+..toggle {
   justify-content: flex-start;
-  min-width: 10rem;
+  min-width: 0;
+  max-width: 100%;
+  flex-wrap: wrap;
 }
 
 .toggle__track {
+  flex-shrink: 0;
   width: 3.4rem;
   height: 1.8rem;
   border-radius: 999px;
@@ -666,11 +681,12 @@ button {
 
 .toggle.hover {
   transform: translateY(-1px);
-  box-shadow: inset 0 0 0 1px rgba(55, 48, 163, 0.1);
+  box-shadow: inset 0 0 0 1px rgba(55, 48, 163, 0.14);
 }
 
 .toggle.active {
   transform: translateY(1px) scale(0.99);
+  background: #f4f3ee;
 }
 
 .toggle.error {
@@ -697,10 +713,12 @@ button {
 
 .badge.hover {
   transform: translateY(-1px);
+  background: #e7e8ff;
 }
 
 .badge.active {
   transform: translateY(1px) scale(0.99);
+  background: #dfe0ff;
 }
 
 .badge.disabled {
@@ -775,6 +793,7 @@ button {
   line-height: 1.4;
   white-space: nowrap;
   opacity: 0;
+  visibility: hidden;
   z-index: 10;
   pointer-events: none;
   transition:
@@ -786,28 +805,16 @@ button {
 .tooltip:focus-within .tooltip__tip,
 .tooltip.hover .tooltip__tip,
 .tooltip.focus-visible .tooltip__tip,
-.tooltip.active .tooltip__tip {
+.tooltip.active .tooltip__tip,
+.tooltip.loading .tooltip__tip,
+.tooltip.disabled .tooltip__tip {
   opacity: 1;
+  visibility: visible;
   transform: translateX(-50%) translateY(0);
 }
 
 .tooltip.error .tooltip__tip {
   background: rgba(185, 28, 28, 0.95);
-}
-
-.tooltip.loading .tooltip__tip {
-  opacity: 1;
-  transform: translateX(-50%) translateY(0);
-}
-
-.tooltip.disabled .tooltip__tip {
-  opacity: 0.6;
-}
-
-.tooltip.focus-visible .tooltip__tip,
-.tooltip.active .tooltip__tip {
-  opacity: 1;
-  transform: translateX(-50%) translateY(0);
 }
 
 @keyframes spin {
@@ -826,9 +833,11 @@ button {
    with its state cells wrapped and self-labelled via data-state. */
 @media (max-width: 700px) {
   .matrix {
-    display: flex;
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 0.6rem;
+    width: auto;
+    min-width: 0;
   }
 
   .matrix-heading {
@@ -836,7 +845,7 @@ button {
   }
 
   .matrix-label {
-    flex: 1 1 100%;
+    grid-column: 1 / -1;
     min-height: auto;
     background: none;
     border: none;
@@ -852,17 +861,16 @@ button {
 
   .matrix-cell {
     position: relative;
-    flex: 1 1 calc(50% - 0.3rem);
-    min-width: 8.5rem;
+    min-width: 0;
     min-height: auto;
-    padding: 1.6rem 0.75rem 0.85rem;
+    padding: 1rem 0.75rem 0.85rem;
   }
 
   .matrix-cell[data-state]::before {
     content: attr(data-state);
     position: absolute;
-    top: 0.55rem;
-    left: 0.7rem;
+    top: 0.5rem;
+    left: 0.75rem;
     font-size: 0.65rem;
     font-weight: 700;
     letter-spacing: 0.08em;
