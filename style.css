@@ -59,15 +59,6 @@ body::before {
   pointer-events: none;
 }
 
-@keyframes drift {
-  from {
-    transform: translate(0, 0) scale(1);
-  }
-  to {
-    transform: translate(-4vmax, 3vmax) scale(1.08);
-  }
-}
-
 img,
 svg {
   max-width: 100%;
@@ -182,7 +173,7 @@ main {
   display: grid;
   grid-template-columns: minmax(180px, 1fr) repeat(7, minmax(140px, 1fr));
   gap: 1rem;
-  width: max-content;
+  width: 100%;
   min-width: 1400px;
   overflow-x: auto;
 }
@@ -382,17 +373,18 @@ button {
 
 .btn-primary.active,
 .btn-primary:active {
-  background: #292588;
+  background: #25227f;
 }
 
 .btn-secondary.active,
 .btn-secondary:active {
-  background: #ebe9e1;
+  background: #e6e4dc;
 }
 
 .btn-ghost.active,
 .btn-ghost:active {
-  background: rgba(55, 48, 163, 0.14);
+  background: rgba(55, 48, 163, 0.18);
+  border-color: rgba(55, 48, 163, 0.28);
 }
 
 .btn.focus-visible:focus-visible,
@@ -493,15 +485,15 @@ button {
 .field.hover textarea,
 .field.hover select {
   transform: translateY(-1px);
-  border-color: #bdb8a9;
-  background: #fcfcfb;
+  border-color: #b3b0a3;
+  background: #fbfbfa;
 }
 
 .field.active input,
 .field.active textarea,
 .field.active select {
   transform: translateY(1px) scale(0.99);
-  background: #f8f7f3;
+  background: #f4f3ee;
 }
 
 .field.focus-visible::before {
@@ -790,7 +782,7 @@ button {
     transform var(--dur) var(--ease);
 }
 
-.tooltip.hover .tooltip__tip,
+.tooltip:hover .tooltip__tip,
 .tooltip:focus-within .tooltip__tip,
 .tooltip.hover .tooltip__tip,
 .tooltip.focus-visible .tooltip__tip,
