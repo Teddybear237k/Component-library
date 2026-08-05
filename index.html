@@ -1,632 +1,388 @@
 <!DOCTYPE html>
-
 <html lang="en">
 
 <head>
-  <meta charset="utf-8" />
-  <meta content="width=device-width, initial-scale=1" name="viewport" />
-  <title>Component library sheet</title>
-  <link href="https://fonts.googleapis.com" rel="preconnect" />
-  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;display=swap"
-    rel="stylesheet" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Component library</title>
   <link href="style.css" rel="stylesheet">
 </head>
 
 <body>
-  <main class="wrap">
-    <input class="motion-checkbox" id="motion-preview" type="checkbox" />
-    <header class="hero">
-      <span class="eyebrow">state matrix · html+css only</span>
-      <h1>Component spec sheet</h1>
-      <p>Every control is rendered in all seven states at once, so they can be diffed side by side. Tagged cells are
-        forced into a state via a class; real <code>:hover</code> / <code>:focus-visible</code> / <code>:active</code>
-        still work everywhere too, so the page stays fully interactive.</p>
-      <ul class="legend">
-        <li class="legend-item"><span class="legend-dot dot-default"></span>default</li>
-        <li class="legend-item"><span class="legend-dot dot-hover"></span>hover</li>
-        <li class="legend-item"><span class="legend-dot dot-focus"></span>focus-visible</li>
-        <li class="legend-item"><span class="legend-dot dot-active"></span>active</li>
-        <li class="legend-item"><span class="legend-dot dot-disabled"></span>disabled</li>
-        <li class="legend-item"><span class="legend-dot dot-loading"></span>loading</li>
-        <li class="legend-item"><span class="legend-dot dot-error"></span>error</li>
-      </ul>
-    </header>
-    <!--  BUTTONS  -->
-    <section id="buttons">
-      <header class="section-head">
-        <h2>Button</h2><span class="idx mono">01 / variant × size × state</span>
-      </header>
-      <p class="section-note">Hover/active feedback is a <code>currentColor</code> tint layer whose <em>opacity</em>
-        alone animates; pressed state adds a <code>transform: scale()</code>. Nothing but transform and opacity is ever
-        transitioned.</p>
-      <div class="subhead">Variant × size overview</div>
-      <ul class="swatch-grid">
-        <li class="swatch"><button class="btn btn-primary btn-sm"><span class="btn-label">Save</span></button><span
-            class="cell-caption">primary / sm</span></li>
-        <li class="swatch"><button class="btn btn-primary btn-md"><span class="btn-label">Save
-              changes</span></button><span class="cell-caption">primary / md</span></li>
-        <li class="swatch"><button class="btn btn-primary btn-lg"><span class="btn-label">Save
-              changes</span></button><span class="cell-caption">primary / lg</span></li>
-        <li class="swatch"><button class="btn btn-secondary btn-sm"><span class="btn-label">Cancel</span></button><span
-            class="cell-caption">secondary / sm</span></li>
-        <li class="swatch"><button class="btn btn-secondary btn-md"><span class="btn-label">Cancel</span></button><span
-            class="cell-caption">secondary / md</span></li>
-        <li class="swatch"><button class="btn btn-secondary btn-lg"><span class="btn-label">Cancel</span></button><span
-            class="cell-caption">secondary / lg</span></li>
-        <li class="swatch"><button class="btn btn-ghost btn-sm"><span class="btn-label">Skip</span></button><span
-            class="cell-caption">ghost / sm</span></li>
-        <li class="swatch"><button class="btn btn-ghost btn-md"><span class="btn-label">Skip</span></button><span
-            class="cell-caption">ghost / md</span></li>
-        <li class="swatch"><button class="btn btn-ghost btn-lg"><span class="btn-label">Skip</span></button><span
-            class="cell-caption">ghost / lg</span></li>
-      </ul>
-      <div class="subhead">Primary — all states (md)</div>
-      <ul class="grid">
-        <li class="cell" data-state="default"><span class="cell-tag">default</span>
-          <button class="btn btn-primary btn-md"><span class="btn-label">Publish</span></button>
-        </li>
-        <li class="cell" data-state="hover"><span class="cell-tag">hover</span>
-          <button class="btn btn-primary btn-md force-hover"><span class="btn-label">Publish</span></button>
-        </li>
-        <li class="cell" data-state="focus-visible"><span class="cell-tag">focus-visible</span>
-          <button class="btn btn-primary btn-md force-focus"><span class="btn-label">Publish</span></button>
-        </li>
-        <li class="cell" data-state="active"><span class="cell-tag">active</span>
-          <button class="btn btn-primary btn-md force-active"><span class="btn-label">Publish</span></button>
-        </li>
-        <li class="cell" data-state="disabled"><span class="cell-tag">disabled</span>
-          <button class="btn btn-primary btn-md" disabled=""><span class="btn-label">Publish</span></button>
-        </li>
-        <li class="cell" data-state="loading"><span class="cell-tag">loading</span>
-          <button aria-busy="true" class="btn btn-primary btn-md is-loading"><span class="btn-label">Publish</span><span
-              aria-hidden="true" class="spinner"></span></button>
-        </li>
-        <li class="cell" data-state="error"><span class="cell-tag">error</span>
-          <button class="btn btn-primary btn-md is-error"><span class="btn-label">Retry</span></button>
-        </li>
-      </ul>
-      <div class="subhead">Secondary — all states (md)</div>
-      <ul class="grid">
-        <li class="cell" data-state="default"><span class="cell-tag">default</span>
-          <button class="btn btn-secondary btn-md"><span class="btn-label">Cancel</span></button>
-        </li>
-        <li class="cell" data-state="hover"><span class="cell-tag">hover</span>
-          <button class="btn btn-secondary btn-md force-hover"><span class="btn-label">Cancel</span></button>
-        </li>
-        <li class="cell" data-state="focus-visible"><span class="cell-tag">focus-visible</span>
-          <button class="btn btn-secondary btn-md force-focus"><span class="btn-label">Cancel</span></button>
-        </li>
-        <li class="cell" data-state="active"><span class="cell-tag">active</span>
-          <button class="btn btn-secondary btn-md force-active"><span class="btn-label">Cancel</span></button>
-        </li>
-        <li class="cell" data-state="disabled"><span class="cell-tag">disabled</span>
-          <button class="btn btn-secondary btn-md" disabled=""><span class="btn-label">Cancel</span></button>
-        </li>
-        <li class="cell" data-state="loading"><span class="cell-tag">loading</span>
-          <button aria-busy="true" class="btn btn-secondary btn-md is-loading"><span
-              class="btn-label">Cancel</span><span aria-hidden="true" class="spinner"></span></button>
-        </li>
-        <li class="cell" data-state="error"><span class="cell-tag">error</span>
-          <button class="btn btn-secondary btn-md is-error"><span class="btn-label">Undo</span></button>
-        </li>
-      </ul>
-      <div class="subhead">Ghost — all states (md)</div>
-      <ul class="grid">
-        <li class="cell" data-state="default"><span class="cell-tag">default</span>
-          <button class="btn btn-ghost btn-md"><span class="btn-label">Skip</span></button>
-        </li>
-        <li class="cell" data-state="hover"><span class="cell-tag">hover</span>
-          <button class="btn btn-ghost btn-md force-hover"><span class="btn-label">Skip</span></button>
-        </li>
-        <li class="cell" data-state="focus-visible"><span class="cell-tag">focus-visible</span>
-          <button class="btn btn-ghost btn-md force-focus"><span class="btn-label">Skip</span></button>
-        </li>
-        <li class="cell" data-state="active"><span class="cell-tag">active</span>
-          <button class="btn btn-ghost btn-md force-active"><span class="btn-label">Skip</span></button>
-        </li>
-        <li class="cell" data-state="disabled"><span class="cell-tag">disabled</span>
-          <button class="btn btn-ghost btn-md" disabled=""><span class="btn-label">Skip</span></button>
-        </li>
-        <li class="cell" data-state="loading"><span class="cell-tag">loading</span>
-          <button aria-busy="true" class="btn btn-ghost btn-md is-loading"><span class="btn-label">Skip</span><span
-              aria-hidden="true" class="spinner"></span></button>
-        </li>
-        <li class="cell" data-state="error"><span class="cell-tag">error</span>
-          <button class="btn btn-ghost btn-md is-error"><span class="btn-label">Dismiss</span></button>
-        </li>
-      </ul>
+  <header class="hero">
+    <div>
+      <p class="eyebrow">Component library</p>
+      <h1>Every component, every state</h1>
+      <p>Compare default, hover, focus-visible, active, disabled, loading, and error states side by side in a responsive
+        design system page.</p>
+    </div>
+  </header>
+
+  <main>
+    <section class="section">
+      <div class="section-heading">
+        <div>
+          <h2>Buttons</h2>
+          <p>Primary, secondary, and ghost buttons in small, medium, and large sizes.</p>
+        </div>
+      </div>
+
+      <div class="matrix">
+        <div class="matrix-label matrix-heading">Variant / size</div>
+        <div class="matrix-heading">Default</div>
+        <div class="matrix-heading">Hover</div>
+        <div class="matrix-heading">Focus</div>
+        <div class="matrix-heading">Active</div>
+        <div class="matrix-heading">Disabled</div>
+        <div class="matrix-heading">Loading</div>
+        <div class="matrix-heading">Error</div>
+
+        <div class="matrix-label">Primary · Small</div>
+        <div class="matrix-cell" data-state="Default"><button class="btn btn-primary btn-sm"
+            type="button">Default</button></div>
+        <div class="matrix-cell" data-state="Hover"><button class="btn btn-primary btn-sm hover"
+            type="button">Hover</button></div>
+        <div class="matrix-cell" data-state="Focus"><button class="btn btn-primary btn-sm focus-visible"
+            type="button">Focus</button></div>
+        <div class="matrix-cell" data-state="Active"><button class="btn btn-primary btn-sm active"
+            type="button">Active</button></div>
+        <div class="matrix-cell" data-state="Disabled"><button class="btn btn-primary btn-sm" type="button"
+            disabled>Disabled</button></div>
+        <div class="matrix-cell" data-state="Loading"><button class="btn btn-primary btn-sm loading"
+            type="button">Loading</button></div>
+        <div class="matrix-cell" data-state="Error"><button class="btn btn-primary btn-sm error"
+            type="button">Error</button></div>
+
+        <div class="matrix-label">Primary · Medium</div>
+        <div class="matrix-cell" data-state="Default"><button class="btn btn-primary btn-md"
+            type="button">Default</button></div>
+        <div class="matrix-cell" data-state="Hover"><button class="btn btn-primary btn-md hover"
+            type="button">Hover</button></div>
+        <div class="matrix-cell" data-state="Focus"><button class="btn btn-primary btn-md focus-visible"
+            type="button">Focus</button></div>
+        <div class="matrix-cell" data-state="Active"><button class="btn btn-primary btn-md active"
+            type="button">Active</button></div>
+        <div class="matrix-cell" data-state="Disabled"><button class="btn btn-primary btn-md" type="button"
+            disabled>Disabled</button></div>
+        <div class="matrix-cell" data-state="Loading"><button class="btn btn-primary btn-md loading"
+            type="button">Loading</button></div>
+        <div class="matrix-cell" data-state="Error"><button class="btn btn-primary btn-md error"
+            type="button">Error</button></div>
+
+        <div class="matrix-label">Primary · Large</div>
+        <div class="matrix-cell" data-state="Default"><button class="btn btn-primary btn-lg"
+            type="button">Default</button></div>
+        <div class="matrix-cell" data-state="Hover"><button class="btn btn-primary btn-lg hover"
+            type="button">Hover</button></div>
+        <div class="matrix-cell" data-state="Focus"><button class="btn btn-primary btn-lg focus-visible"
+            type="button">Focus</button></div>
+        <div class="matrix-cell" data-state="Active"><button class="btn btn-primary btn-lg active"
+            type="button">Active</button></div>
+        <div class="matrix-cell" data-state="Disabled"><button class="btn btn-primary btn-lg" type="button"
+            disabled>Disabled</button></div>
+        <div class="matrix-cell" data-state="Loading"><button class="btn btn-primary btn-lg loading"
+            type="button">Loading</button></div>
+        <div class="matrix-cell" data-state="Error"><button class="btn btn-primary btn-lg error"
+            type="button">Error</button></div>
+
+        <div class="matrix-label">Secondary · Small</div>
+        <div class="matrix-cell" data-state="Default"><button class="btn btn-secondary btn-sm"
+            type="button">Default</button></div>
+        <div class="matrix-cell" data-state="Hover"><button class="btn btn-secondary btn-sm hover"
+            type="button">Hover</button></div>
+        <div class="matrix-cell" data-state="Focus"><button class="btn btn-secondary btn-sm focus-visible"
+            type="button">Focus</button>
+        </div>
+        <div class="matrix-cell" data-state="Active"><button class="btn btn-secondary btn-sm active"
+            type="button">Active</button></div>
+        <div class="matrix-cell" data-state="Disabled"><button class="btn btn-secondary btn-sm" type="button"
+            disabled>Disabled</button></div>
+        <div class="matrix-cell" data-state="Loading"><button class="btn btn-secondary btn-sm loading"
+            type="button">Loading</button></div>
+        <div class="matrix-cell" data-state="Error"><button class="btn btn-secondary btn-sm error"
+            type="button">Error</button></div>
+
+        <div class="matrix-label">Secondary · Medium</div>
+        <div class="matrix-cell" data-state="Default"><button class="btn btn-secondary btn-md"
+            type="button">Default</button></div>
+        <div class="matrix-cell" data-state="Hover"><button class="btn btn-secondary btn-md hover"
+            type="button">Hover</button></div>
+        <div class="matrix-cell" data-state="Focus"><button class="btn btn-secondary btn-md focus-visible"
+            type="button">Focus</button>
+        </div>
+        <div class="matrix-cell" data-state="Active"><button class="btn btn-secondary btn-md active"
+            type="button">Active</button></div>
+        <div class="matrix-cell" data-state="Disabled"><button class="btn btn-secondary btn-md" type="button"
+            disabled>Disabled</button></div>
+        <div class="matrix-cell" data-state="Loading"><button class="btn btn-secondary btn-md loading"
+            type="button">Loading</button></div>
+        <div class="matrix-cell" data-state="Error"><button class="btn btn-secondary btn-md error"
+            type="button">Error</button></div>
+
+        <div class="matrix-label">Secondary · Large</div>
+        <div class="matrix-cell" data-state="Default"><button class="btn btn-secondary btn-lg"
+            type="button">Default</button></div>
+        <div class="matrix-cell" data-state="Hover"><button class="btn btn-secondary btn-lg hover"
+            type="button">Hover</button></div>
+        <div class="matrix-cell" data-state="Focus"><button class="btn btn-secondary btn-lg focus-visible"
+            type="button">Focus</button>
+        </div>
+        <div class="matrix-cell" data-state="Active"><button class="btn btn-secondary btn-lg active"
+            type="button">Active</button></div>
+        <div class="matrix-cell" data-state="Disabled"><button class="btn btn-secondary btn-lg" type="button"
+            disabled>Disabled</button></div>
+        <div class="matrix-cell" data-state="Loading"><button class="btn btn-secondary btn-lg loading"
+            type="button">Loading</button></div>
+        <div class="matrix-cell" data-state="Error"><button class="btn btn-secondary btn-lg error"
+            type="button">Error</button></div>
+
+        <div class="matrix-label">Ghost · Small</div>
+        <div class="matrix-cell" data-state="Default"><button class="btn btn-ghost btn-sm"
+            type="button">Default</button></div>
+        <div class="matrix-cell" data-state="Hover"><button class="btn btn-ghost btn-sm hover"
+            type="button">Hover</button></div>
+        <div class="matrix-cell" data-state="Focus"><button class="btn btn-ghost btn-sm focus-visible"
+            type="button">Focus</button></div>
+        <div class="matrix-cell" data-state="Active"><button class="btn btn-ghost btn-sm active"
+            type="button">Active</button></div>
+        <div class="matrix-cell" data-state="Disabled"><button class="btn btn-ghost btn-sm" type="button"
+            disabled>Disabled</button></div>
+        <div class="matrix-cell" data-state="Loading"><button class="btn btn-ghost btn-sm loading"
+            type="button">Loading</button></div>
+        <div class="matrix-cell" data-state="Error"><button class="btn btn-ghost btn-sm error"
+            type="button">Error</button></div>
+
+        <div class="matrix-label">Ghost · Medium</div>
+        <div class="matrix-cell" data-state="Default"><button class="btn btn-ghost btn-md"
+            type="button">Default</button></div>
+        <div class="matrix-cell" data-state="Hover"><button class="btn btn-ghost btn-md hover"
+            type="button">Hover</button></div>
+        <div class="matrix-cell" data-state="Focus"><button class="btn btn-ghost btn-md focus-visible"
+            type="button">Focus</button></div>
+        <div class="matrix-cell" data-state="Active"><button class="btn btn-ghost btn-md active"
+            type="button">Active</button></div>
+        <div class="matrix-cell" data-state="Disabled"><button class="btn btn-ghost btn-md" type="button"
+            disabled>Disabled</button></div>
+        <div class="matrix-cell" data-state="Loading"><button class="btn btn-ghost btn-md loading"
+            type="button">Loading</button></div>
+        <div class="matrix-cell" data-state="Error"><button class="btn btn-ghost btn-md error"
+            type="button">Error</button></div>
+
+        <div class="matrix-label">Ghost · Large</div>
+        <div class="matrix-cell" data-state="Default"><button class="btn btn-ghost btn-lg"
+            type="button">Default</button></div>
+        <div class="matrix-cell" data-state="Hover"><button class="btn btn-ghost btn-lg hover"
+            type="button">Hover</button></div>
+        <div class="matrix-cell" data-state="Focus"><button class="btn btn-ghost btn-lg focus-visible"
+            type="button">Focus</button></div>
+        <div class="matrix-cell" data-state="Active"><button class="btn btn-ghost btn-lg active"
+            type="button">Active</button></div>
+        <div class="matrix-cell" data-state="Disabled"><button class="btn btn-ghost btn-lg" type="button"
+            disabled>Disabled</button></div>
+        <div class="matrix-cell" data-state="Loading"><button class="btn btn-ghost btn-lg loading"
+            type="button">Loading</button></div>
+        <div class="matrix-cell" data-state="Error"><button class="btn btn-ghost btn-lg error"
+            type="button">Error</button></div>
+      </div>
     </section>
-    <!--  TEXT INPUT  -->
-    <section id="input">
-      <header class="section-head">
-        <h2>Text input</h2><span class="idx mono">02 / state</span>
-      </header>
-      <p class="section-note">Right‑hand icon slot is reserved on every state (not just loading), so an input never
-        resizes when it starts validating.</p>
-      <ul class="grid grid--wide">
-        <li class="cell" data-state="default"><span class="cell-tag">default</span>
-          <div class="field"><span class="field-label">Email</span>
-            <div class="control-shell"><input class="control" placeholder="you@example.com" type="text" /></div>
-            <span class="field-hint">We'll never share it.</span>
-          </div>
-        </li>
-        <li class="cell" data-state="hover"><span class="cell-tag">hover</span>
-          <div class="field"><span class="field-label">Email</span>
-            <div class="control-shell force-hover"><input class="control" placeholder="you@example.com" type="text" />
-            </div>
-            <span class="field-hint">We'll never share it.</span>
-          </div>
-        </li>
-        <li class="cell" data-state="focus-visible"><span class="cell-tag">focus-visible</span>
-          <div class="field"><span class="field-label">Email</span>
-            <div class="control-shell force-focus"><input class="control" placeholder="you@example.com" type="text" />
-            </div>
-            <span class="field-hint">We'll never share it.</span>
-          </div>
-        </li>
-        <li class="cell" data-state="active"><span class="cell-tag">active</span>
-          <div class="field"><span class="field-label">Email</span>
-            <div class="control-shell force-focus"><input class="control force-active" placeholder="you@example.com"
-                type="text" value="teddy@" /></div>
-            <span class="field-hint">We'll never share it.</span>
-          </div>
-        </li>
-        <li class="cell" data-state="disabled"><span class="cell-tag">disabled</span>
-          <div class="field"><span class="field-label">Email</span>
-            <div class="control-shell"><input class="control" disabled="" type="text" value="teddy@skillconnect.cm" />
-            </div>
-            <span class="field-hint">Locked to your workspace.</span>
-          </div>
-        </li>
-        <li class="cell" data-state="loading"><span class="cell-tag">loading</span>
-          <div class="field is-loading"><span class="field-label">Email</span>
-            <div class="control-shell"><input aria-busy="true" class="control" type="text" value="teddy@" />
-              <span aria-hidden="true" class="control-icon icon-spinner spinner"></span>
-            </div>
-            <span class="field-hint">Checking availability…</span>
-          </div>
-        </li>
-        <li class="cell" data-state="error"><span class="cell-tag">error</span>
-          <div class="field is-error"><span class="field-label">Email</span>
-            <div class="control-shell"><input aria-invalid="true" class="control" type="text"
-                value="teddy@skillconnect" />
-              <span aria-hidden="true" class="control-icon icon-error">!</span>
-            </div>
-            <span class="field-hint">Enter a complete address.</span>
-          </div>
-        </li>
-      </ul>
+
+    <section class="section">
+      <div class="section-heading">
+        <div>
+          <h2>Form controls</h2>
+          <p>Text input, textarea, select, checkbox, radio, and toggle states.</p>
+        </div>
+      </div>
+
+      <div class="matrix">
+        <div class="matrix-label matrix-heading">Component</div>
+        <div class="matrix-heading">Default</div>
+        <div class="matrix-heading">Hover</div>
+        <div class="matrix-heading">Focus</div>
+        <div class="matrix-heading">Active</div>
+        <div class="matrix-heading">Disabled</div>
+        <div class="matrix-heading">Loading</div>
+        <div class="matrix-heading">Error</div>
+
+        <div class="matrix-label">Text input</div>
+        <div class="matrix-cell" data-state="Default"><label class="field"><span class="field__label">Label</span><input
+              type="text" placeholder="Enter text"></label></div>
+        <div class="matrix-cell" data-state="Hover"><label class="field hover"><span
+              class="field__label">Label</span><input type="text" placeholder="Enter text"></label></div>
+        <div class="matrix-cell" data-state="Focus"><label class="field focus-visible"><span
+              class="field__label">Label</span><input type="text" placeholder="Enter text"></label></div>
+        <div class="matrix-cell" data-state="Active"><label class="field active"><span
+              class="field__label">Label</span><input type="text" placeholder="Enter text"></label></div>
+        <div class="matrix-cell" data-state="Disabled"><label class="field"><span
+              class="field__label">Label</span><input type="text" placeholder="Enter text" disabled></label></div>
+        <div class="matrix-cell" data-state="Loading"><label class="field loading"><span
+              class="field__label">Label</span><input type="text" placeholder="Loading" aria-busy="true"></label></div>
+        <div class="matrix-cell" data-state="Error"><label class="field error"><span
+              class="field__label">Label</span><input type="text" placeholder="Error"></label></div>
+
+        <div class="matrix-label">Textarea</div>
+        <div class="matrix-cell" data-state="Default"><label class="field"><span
+              class="field__label">Notes</span><textarea placeholder="Write your notes"></textarea></label></div>
+        <div class="matrix-cell" data-state="Hover"><label class="field hover"><span
+              class="field__label">Notes</span><textarea placeholder="Write your notes"></textarea></label></div>
+        <div class="matrix-cell" data-state="Focus"><label class="field focus-visible"><span
+              class="field__label">Notes</span><textarea placeholder="Write your notes"></textarea></label></div>
+        <div class="matrix-cell" data-state="Active"><label class="field active"><span
+              class="field__label">Notes</span><textarea placeholder="Write your notes"></textarea></label></div>
+        <div class="matrix-cell" data-state="Disabled"><label class="field"><span
+              class="field__label">Notes</span><textarea placeholder="Write your notes" disabled></textarea></label>
+        </div>
+        <div class="matrix-cell" data-state="Loading"><label class="field loading"><span
+              class="field__label">Notes</span><textarea placeholder="Saving..." aria-busy="true"></textarea></label>
+        </div>
+        <div class="matrix-cell" data-state="Error"><label class="field error"><span
+              class="field__label">Notes</span><textarea placeholder="Validation failed"></textarea></label></div>
+
+        <div class="matrix-label">Select</div>
+        <div class="matrix-cell" data-state="Default"><label class="field"><span
+              class="field__label">Choose</span><select>
+              <option>Option one</option>
+              <option>Option two</option>
+            </select></label></div>
+        <div class="matrix-cell" data-state="Hover"><label class="field hover"><span
+              class="field__label">Choose</span><select>
+              <option>Option one</option>
+              <option>Option two</option>
+            </select></label></div>
+        <div class="matrix-cell" data-state="Focus"><label class="field focus-visible"><span
+              class="field__label">Choose</span><select>
+              <option>Option one</option>
+              <option>Option two</option>
+            </select></label></div>
+        <div class="matrix-cell" data-state="Active"><label class="field active"><span
+              class="field__label">Choose</span><select>
+              <option>Option one</option>
+              <option>Option two</option>
+            </select></label></div>
+        <div class="matrix-cell" data-state="Disabled"><label class="field"><span
+              class="field__label">Choose</span><select disabled>
+              <option>Option one</option>
+              <option>Option two</option>
+            </select></label></div>
+        <div class="matrix-cell" data-state="Loading"><label class="field loading"><span
+              class="field__label">Choose</span><select aria-busy="true">
+              <option>Loading...</option>
+            </select></label></div>
+        <div class="matrix-cell" data-state="Error"><label class="field error"><span
+              class="field__label">Choose</span><select>
+              <option>Option one</option>
+              <option>Option two</option>
+            </select></label></div>
+
+        <div class="matrix-label">Checkbox</div>
+        <div class="matrix-cell" data-state="Default"><label class="control"><input type="checkbox" checked><span
+              class="control__box"></span><span>Agree</span></label></div>
+        <div class="matrix-cell" data-state="Hover"><label class="control hover"><input type="checkbox" checked><span
+              class="control__box"></span><span>Agree</span></label></div>
+        <div class="matrix-cell" data-state="Focus"><label class="control focus-visible"><input type="checkbox"
+              checked><span class="control__box"></span><span>Agree</span></label></div>
+        <div class="matrix-cell" data-state="Active"><label class="control active"><input type="checkbox" checked><span
+              class="control__box"></span><span>Agree</span></label></div>
+        <div class="matrix-cell" data-state="Disabled"><label class="control"><input type="checkbox" disabled><span
+              class="control__box"></span><span>Agree</span></label></div>
+        <div class="matrix-cell" data-state="Loading"><label class="control loading"><input type="checkbox" checked
+              aria-busy="true"><span class="control__box"></span><span>Agree</span></label></div>
+        <div class="matrix-cell" data-state="Error"><label class="control error"><input type="checkbox" checked><span
+              class="control__box"></span><span>Agree</span></label></div>
+
+        <div class="matrix-label">Radio</div>
+        <div class="matrix-cell" data-state="Default"><label class="control"><input type="radio" name="radio-example"
+              checked><span class="control__box"></span><span>Option</span></label></div>
+        <div class="matrix-cell" data-state="Hover"><label class="control hover"><input type="radio"
+              name="radio-example" checked><span class="control__box"></span><span>Option</span></label></div>
+        <div class="matrix-cell" data-state="Focus"><label class="control focus-visible"><input type="radio"
+              name="radio-example" checked><span class="control__box"></span><span>Option</span></label></div>
+        <div class="matrix-cell" data-state="Active"><label class="control active"><input type="radio"
+              name="radio-example" checked><span class="control__box"></span><span>Option</span></label></div>
+        <div class="matrix-cell" data-state="Disabled"><label class="control"><input type="radio" name="radio-example"
+              disabled><span class="control__box"></span><span>Option</span></label></div>
+        <div class="matrix-cell" data-state="Loading"><label class="control loading"><input type="radio"
+              name="radio-example" checked aria-busy="true"><span
+              class="control__box"></span><span>Option</span></label></div>
+        <div class="matrix-cell" data-state="Error"><label class="control error"><input type="radio"
+              name="radio-example" checked><span class="control__box"></span><span>Option</span></label></div>
+
+        <div class="matrix-label">Toggle</div>
+        <div class="matrix-cell" data-state="Default"><label class="toggle"><input type="checkbox" checked><span
+              class="toggle__track"></span><span class="toggle__label">On</span></label></div>
+        <div class="matrix-cell" data-state="Hover"><label class="toggle hover"><input type="checkbox" checked><span
+              class="toggle__track"></span><span class="toggle__label">On</span></label></div>
+        <div class="matrix-cell" data-state="Focus"><label class="toggle focus-visible"><input type="checkbox"
+              checked><span class="toggle__track"></span><span class="toggle__label">On</span></label></div>
+        <div class="matrix-cell" data-state="Active"><label class="toggle active"><input type="checkbox" checked><span
+              class="toggle__track"></span><span class="toggle__label">On</span></label></div>
+        <div class="matrix-cell" data-state="Disabled"><label class="toggle"><input type="checkbox" disabled><span
+              class="toggle__track"></span><span class="toggle__label">Off</span></label></div>
+        <div class="matrix-cell" data-state="Loading"><label class="toggle loading"><input type="checkbox" checked
+              aria-busy="true"><span class="toggle__track"></span><span class="toggle__label">Busy</span></label></div>
+        <div class="matrix-cell" data-state="Error"><label class="toggle error"><input type="checkbox" checked><span
+              class="toggle__track"></span><span class="toggle__label">Error</span></label></div>
+      </div>
     </section>
-    <!--  TEXTAREA  -->
-    <section id="textarea">
-      <header class="section-head">
-        <h2>Textarea</h2><span class="idx mono">03 / state</span>
-      </header>
-      <ul class="grid grid--wide">
-        <li class="cell" data-state="default"><span class="cell-tag">default</span>
-          <div class="field"><span class="field-label">Project brief</span>
-            <div class="control-shell"><textarea class="control" placeholder="Describe the scope…"></textarea></div>
-            <span class="field-hint">Markdown supported.</span>
-          </div>
-        </li>
-        <li class="cell" data-state="hover"><span class="cell-tag">hover</span>
-          <div class="field"><span class="field-label">Project brief</span>
-            <div class="control-shell force-hover"><textarea class="control"
-                placeholder="Describe the scope…"></textarea></div>
-            <span class="field-hint">Markdown supported.</span>
-          </div>
-        </li>
-        <li class="cell" data-state="focus-visible"><span class="cell-tag">focus-visible</span>
-          <div class="field"><span class="field-label">Project brief</span>
-            <div class="control-shell force-focus"><textarea class="control"
-                placeholder="Describe the scope…"></textarea></div>
-            <span class="field-hint">Markdown supported.</span>
-          </div>
-        </li>
-        <li class="cell" data-state="active"><span class="cell-tag">active</span>
-          <div class="field"><span class="field-label">Project brief</span>
-            <div class="control-shell force-focus"><textarea
-                class="control force-active">Build a freelance marketplace for</textarea></div>
-            <span class="field-hint">Markdown supported.</span>
-          </div>
-        </li>
-        <li class="cell" data-state="disabled"><span class="cell-tag">disabled</span>
-          <div class="field"><span class="field-label">Project brief</span>
-            <div class="control-shell"><textarea class="control" disabled="">Archived — read only.</textarea></div>
-            <span class="field-hint">This brief is archived.</span>
-          </div>
-        </li>
-        <li class="cell" data-state="loading"><span class="cell-tag">loading</span>
-          <div class="field is-loading"><span class="field-label">Project brief</span>
-            <div class="control-shell control-shell--textarea"><textarea aria-busy="true"
-                class="control">Restoring last draft…</textarea>
-              <span aria-hidden="true" class="control-icon icon-spinner spinner"></span>
-            </div>
-            <span class="field-hint">Syncing with server…</span>
-          </div>
-        </li>
-        <li class="cell" data-state="error"><span class="cell-tag">error</span>
-          <div class="field is-error"><span class="field-label">Project brief</span>
-            <div class="control-shell control-shell--textarea"><textarea aria-invalid="true" class="control"></textarea>
-              <span aria-hidden="true" class="control-icon icon-error">!</span>
-            </div>
-            <span class="field-hint">A brief is required.</span>
-          </div>
-        </li>
-      </ul>
+
+    <section class="section">
+      <div class="section-heading">
+        <div>
+          <h2>Badge & tooltip</h2>
+          <p>Display badge and tooltip tokens in every visual state.</p>
+        </div>
+      </div>
+
+      <div class="matrix">
+        <div class="matrix-label matrix-heading">Component</div>
+        <div class="matrix-heading">Default</div>
+        <div class="matrix-heading">Hover</div>
+        <div class="matrix-heading">Focus</div>
+        <div class="matrix-heading">Active</div>
+        <div class="matrix-heading">Disabled</div>
+        <div class="matrix-heading">Loading</div>
+        <div class="matrix-heading">Error</div>
+
+        <div class="matrix-label">Badge</div>
+        <div class="matrix-cell" data-state="Default"><span class="badge">Badge</span></div>
+        <div class="matrix-cell" data-state="Hover"><span class="badge hover">Hover</span></div>
+        <div class="matrix-cell" data-state="Focus"><span class="badge focus-visible">Focus</span></div>
+        <div class="matrix-cell" data-state="Active"><span class="badge active">Active</span></div>
+        <div class="matrix-cell" data-state="Disabled"><span class="badge disabled">Disabled</span></div>
+        <div class="matrix-cell" data-state="Loading"><span class="badge loading">Loading</span></div>
+        <div class="matrix-cell" data-state="Error"><span class="badge error">Error</span></div>
+
+        <div class="matrix-label">Tooltip</div>
+        <div class="matrix-cell" data-state="Default">
+          <div class="tooltip"><button class="icon-btn" type="button">Hint</button><span class="tooltip__tip">Tooltip
+              text</span></div>
+        </div>
+        <div class="matrix-cell" data-state="Hover">
+          <div class="tooltip hover"><button class="icon-btn" type="button">Hint</button><span
+              class="tooltip__tip">Tooltip text</span></div>
+        </div>
+        <div class="matrix-cell" data-state="Focus">
+          <div class="tooltip focus-visible"><button class="icon-btn" type="button">Hint</button><span
+              class="tooltip__tip">Tooltip text</span></div>
+        </div>
+        <div class="matrix-cell" data-state="Active">
+          <div class="tooltip active"><button class="icon-btn" type="button">Hint</button><span
+              class="tooltip__tip">Tooltip text</span></div>
+        </div>
+        <div class="matrix-cell" data-state="Disabled">
+          <div class="tooltip disabled"><button class="icon-btn" type="button" disabled>Hint</button><span
+              class="tooltip__tip">Tooltip text</span></div>
+        </div>
+        <div class="matrix-cell" data-state="Loading">
+          <div class="tooltip loading"><button class="icon-btn" type="button">Hint</button><span
+              class="tooltip__tip">Loading...</span></div>
+        </div>
+        <div class="matrix-cell" data-state="Error">
+          <div class="tooltip error"><button class="icon-btn" type="button">Hint</button><span
+              class="tooltip__tip">Tooltip text</span></div>
+        </div>
+      </div>
     </section>
-    <!--  SELECT  -->
-    <section id="select">
-      <header class="section-head">
-        <h2>Select</h2><span class="idx mono">04 / state</span>
-      </header>
-      <ul class="grid grid--wide">
-        <li class="cell" data-state="default"><span class="cell-tag">default</span>
-          <div class="field"><span class="field-label">Payout method</span>
-            <div class="control-shell select-shell"><select class="control">
-                <option>MTN Mobile Money</option>
-                <option>Orange Money</option>
-                <option>Bank transfer</option>
-              </select><span aria-hidden="true" class="control-icon icon-chevron"></span></div>
-            <span class="field-hint">Paid out weekly.</span>
-          </div>
-        </li>
-        <li class="cell" data-state="hover"><span class="cell-tag">hover</span>
-          <div class="field"><span class="field-label">Payout method</span>
-            <div class="control-shell select-shell force-hover"><select class="control">
-                <option>MTN Mobile Money</option>
-                <option>Orange Money</option>
-                <option>Bank transfer</option>
-              </select><span aria-hidden="true" class="control-icon icon-chevron"></span></div>
-            <span class="field-hint">Paid out weekly.</span>
-          </div>
-        </li>
-        <li class="cell" data-state="focus-visible"><span class="cell-tag">focus-visible</span>
-          <div class="field"><span class="field-label">Payout method</span>
-            <div class="control-shell select-shell force-focus"><select class="control">
-                <option>MTN Mobile Money</option>
-                <option>Orange Money</option>
-                <option>Bank transfer</option>
-              </select><span aria-hidden="true" class="control-icon icon-chevron"></span></div>
-            <span class="field-hint">Paid out weekly.</span>
-          </div>
-        </li>
-        <li class="cell" data-state="active"><span class="cell-tag">active</span>
-          <div class="field"><span class="field-label">Payout method</span>
-            <div class="control-shell select-shell force-focus"><select class="control force-active">
-                <option>Orange Money</option>
-                <option>MTN Mobile Money</option>
-                <option>Bank transfer</option>
-              </select><span aria-hidden="true" class="control-icon icon-chevron"></span></div>
-            <span class="field-hint">Paid out weekly.</span>
-          </div>
-        </li>
-        <li class="cell" data-state="disabled"><span class="cell-tag">disabled</span>
-          <div class="field"><span class="field-label">Payout method</span>
-            <div class="control-shell select-shell"><select class="control" disabled="">
-                <option>Bank transfer</option>
-              </select><span aria-hidden="true" class="control-icon icon-chevron"></span></div>
-            <span class="field-hint">Set by your plan.</span>
-          </div>
-        </li>
-        <li class="cell" data-state="loading"><span class="cell-tag">loading</span>
-          <div class="field is-loading"><span class="field-label">Payout method</span>
-            <div class="control-shell select-shell is-loading"><select aria-busy="true" class="control">
-                <option>Loading options…</option>
-              </select><span aria-hidden="true" class="control-icon icon-chevron"></span>
-              <span aria-hidden="true" class="control-icon icon-spinner spinner"></span>
-            </div>
-            <span class="field-hint">Fetching payout partners…</span>
-          </div>
-        </li>
-        <li class="cell" data-state="error"><span class="cell-tag">error</span>
-          <div class="field is-error"><span class="field-label">Payout method</span>
-            <div class="control-shell select-shell"><select aria-invalid="true" class="control">
-                <option disabled="" selected="">Choose a method</option>
-                <option>MTN Mobile Money</option>
-              </select><span aria-hidden="true" class="control-icon icon-error">!</span></div>
-            <span class="field-hint">Select a payout method.</span>
-          </div>
-        </li>
-      </ul>
-    </section>
-    <!--  CHECKBOX  -->
-    <section id="checkbox">
-      <header class="section-head">
-        <h2>Checkbox</h2><span class="idx mono">05 / state</span>
-      </header>
-      <p class="section-note">Shown checked throughout, since that's the visually richer path; unchecked follows the
-        identical interaction states.</p>
-      <ul class="grid">
-        <li class="cell" data-state="default"><span class="cell-tag">default</span>
-          <label class="check"><input checked="" type="checkbox" /><span aria-hidden="true" class="box"></span><span
-              class="text">Remote OK</span></label>
-        </li>
-        <li class="cell" data-state="hover"><span class="cell-tag">hover</span>
-          <label class="check force-hover"><input checked="" type="checkbox" /><span aria-hidden="true"
-              class="box"></span><span class="text">Remote OK</span></label>
-        </li>
-        <li class="cell" data-state="focus-visible"><span class="cell-tag">focus-visible</span>
-          <label class="check force-focus"><input checked="" type="checkbox" /><span aria-hidden="true"
-              class="box"></span><span class="text">Remote OK</span></label>
-        </li>
-        <li class="cell" data-state="active"><span class="cell-tag">active</span>
-          <label class="check force-active"><input checked="" type="checkbox" /><span aria-hidden="true"
-              class="box"></span><span class="text">Remote OK</span></label>
-        </li>
-        <li class="cell" data-state="disabled"><span class="cell-tag">disabled</span>
-          <label class="check is-disabled"><input checked="" disabled="" type="checkbox" /><span aria-hidden="true"
-              class="box"></span><span class="text">Remote OK</span></label>
-        </li>
-        <li class="cell" data-state="loading"><span class="cell-tag">loading</span>
-          <label class="check is-loading"><input aria-busy="true" checked="" type="checkbox" /><span aria-hidden="true"
-              class="box"><span aria-hidden="true" class="spinner"></span></span><span class="text">Remote
-              OK</span></label>
-        </li>
-        <li class="cell" data-state="error"><span class="cell-tag">error</span>
-          <label class="check is-error"><input aria-invalid="true" type="checkbox" /><span aria-hidden="true"
-              class="box"></span><span class="text">Accept terms</span></label>
-        </li>
-      </ul>
-    </section>
-    <!--  RADIO  -->
-    <section id="radio">
-      <header class="section-head">
-        <h2>Radio</h2><span class="idx mono">06 / state</span>
-      </header>
-      <ul class="grid">
-        <li class="cell" data-state="default"><span class="cell-tag">default</span>
-          <label class="radio"><input checked="" name="r1" type="radio" /><span aria-hidden="true"
-              class="dot-outer"></span><span class="text">Fixed price</span></label>
-        </li>
-        <li class="cell" data-state="hover"><span class="cell-tag">hover</span>
-          <label class="radio force-hover"><input checked="" name="r2" type="radio" /><span aria-hidden="true"
-              class="dot-outer"></span><span class="text">Fixed price</span></label>
-        </li>
-        <li class="cell" data-state="focus-visible"><span class="cell-tag">focus-visible</span>
-          <label class="radio force-focus"><input checked="" name="r3" type="radio" /><span aria-hidden="true"
-              class="dot-outer"></span><span class="text">Fixed price</span></label>
-        </li>
-        <li class="cell" data-state="active"><span class="cell-tag">active</span>
-          <label class="radio force-active"><input checked="" name="r4" type="radio" /><span aria-hidden="true"
-              class="dot-outer"></span><span class="text">Fixed price</span></label>
-        </li>
-        <li class="cell" data-state="disabled"><span class="cell-tag">disabled</span>
-          <label class="radio is-disabled"><input checked="" disabled="" name="r5" type="radio" /><span
-              aria-hidden="true" class="dot-outer"></span><span class="text">Fixed price</span></label>
-        </li>
-        <li class="cell" data-state="loading"><span class="cell-tag">loading</span>
-          <label class="radio is-loading"><input aria-busy="true" checked="" name="r6" type="radio" /><span
-              aria-hidden="true" class="dot-outer"><span aria-hidden="true" class="spinner"></span></span><span
-              class="text">Fixed price</span></label>
-        </li>
-        <li class="cell" data-state="error"><span class="cell-tag">error</span>
-          <label class="radio is-error"><input aria-invalid="true" name="r7" type="radio" /><span aria-hidden="true"
-              class="dot-outer"></span><span class="text">Hourly rate</span></label>
-        </li>
-      </ul>
-    </section>
-    <!--  TOGGLE SWITCH  -->
-    <section id="switch">
-      <header class="section-head">
-        <h2>Toggle switch</h2><span class="idx mono">07 / state</span>
-      </header>
-      <p class="section-note">Only the thumb's <code>transform: translateX()</code> and a scale on press ever animate —
-        the track's color swap on check is instant, never transitioned.</p>
-      <ul class="grid">
-        <li class="cell" data-state="default"><span class="cell-tag">default</span>
-          <label class="switch"><input checked="" type="checkbox" /><span aria-hidden="true" class="track"><span
-                class="thumb"></span></span><span class="text">Auto-accept jobs</span></label>
-        </li>
-        <li class="cell" data-state="hover"><span class="cell-tag">hover</span>
-          <label class="switch force-hover"><input checked="" type="checkbox" /><span aria-hidden="true"
-              class="track"><span class="thumb"></span></span><span class="text">Auto-accept jobs</span></label>
-        </li>
-        <li class="cell" data-state="focus-visible"><span class="cell-tag">focus-visible</span>
-          <label class="switch force-focus"><input checked="" type="checkbox" /><span aria-hidden="true"
-              class="track"><span class="thumb"></span></span><span class="text">Auto-accept jobs</span></label>
-        </li>
-        <li class="cell" data-state="active"><span class="cell-tag">active</span>
-          <label class="switch force-active"><input checked="" type="checkbox" /><span aria-hidden="true"
-              class="track"><span class="thumb"></span></span><span class="text">Auto-accept jobs</span></label>
-        </li>
-        <li class="cell" data-state="disabled"><span class="cell-tag">disabled</span>
-          <label class="switch is-disabled"><input checked="" disabled="" type="checkbox" /><span aria-hidden="true"
-              class="track"><span class="thumb"></span></span><span class="text">Auto-accept jobs</span></label>
-        </li>
-        <li class="cell" data-state="loading"><span class="cell-tag">loading</span>
-          <label class="switch is-loading"><input aria-busy="true" checked="" type="checkbox" /><span aria-hidden="true"
-              class="track"><span class="thumb"><span aria-hidden="true" class="spinner"></span></span></span><span
-              class="text">Auto-accept jobs</span></label>
-        </li>
-        <li class="cell" data-state="error"><span class="cell-tag">error</span>
-          <label class="switch is-error"><input aria-invalid="true" type="checkbox" /><span aria-hidden="true"
-              class="track"><span class="thumb"></span></span><span class="text">Couldn't save</span></label>
-        </li>
-      </ul>
-    </section>
-    <!--  BADGE  -->
-    <section id="badge">
-      <header class="section-head">
-        <h2>Badge</h2><span class="idx mono">08 / state</span>
-      </header>
-      <p class="section-note">Shown as an interactive, removable chip so the full interaction set applies; a plain
-        non‑interactive status badge shares the same visual but drops the button semantics and dismiss control.</p>
-      <ul class="grid">
-        <li class="cell" data-state="default"><span class="cell-tag">default</span>
-          <button class="badge" type="button"><span aria-hidden="true" class="tint"></span><span
-              class="label">Django</span><span aria-hidden="true" class="x">×</span></button>
-        </li>
-        <li class="cell" data-state="hover"><span class="cell-tag">hover</span>
-          <button class="badge force-hover" type="button"><span aria-hidden="true" class="tint"></span><span
-              class="label">Django</span><span aria-hidden="true" class="x">×</span></button>
-        </li>
-        <li class="cell" data-state="focus-visible"><span class="cell-tag">focus-visible</span>
-          <button class="badge force-focus" type="button"><span aria-hidden="true" class="tint"></span><span
-              class="label">Django</span><span aria-hidden="true" class="x">×</span></button>
-        </li>
-        <li class="cell" data-state="active"><span class="cell-tag">active</span>
-          <button class="badge force-active" type="button"><span aria-hidden="true" class="tint"></span><span
-              class="label">Django</span><span aria-hidden="true" class="x">×</span></button>
-        </li>
-        <li class="cell" data-state="disabled"><span class="cell-tag">disabled</span>
-          <button class="badge is-disabled" disabled="" type="button"><span class="label">Django</span><span
-              aria-hidden="true" class="x">×</span></button>
-        </li>
-        <li class="cell" data-state="loading"><span class="cell-tag">loading</span>
-          <button aria-busy="true" class="badge is-loading" type="button"><span class="label">Removing…</span><span
-              aria-hidden="true" class="x">×</span><span aria-hidden="true" class="spinner"></span></button>
-        </li>
-        <li class="cell" data-state="error"><span class="cell-tag">error</span>
-          <button class="badge is-error" type="button"><span class="label">Sync failed</span><span aria-hidden="true"
-              class="x">×</span></button>
-        </li>
-      </ul>
-    </section>
-    <!--  TOOLTIP  -->
-    <section id="tooltip">
-      <header class="section-head">
-        <h2>Tooltip</h2><span class="idx mono">09 / state</span>
-      </header>
-      <p class="section-note">Real hover and focus work on the first two live cells — try them. The rest are pinned open
-        with <code>.force-open</code> so the content variants can be compared without a mouse.</p>
-      <ul class="grid grid--wide grid--tooltip">
-        <li class="cell" data-state="default"><span class="cell-tag">default</span>
-          <div class="tooltip-demo"><button class="btn btn-secondary btn-md"><span class="btn-label">API
-                key</span></button>
-            <span class="tooltip" role="tooltip">Tooltip hidden until interaction</span>
-          </div>
-        </li>
-        <li class="cell" data-state="hover"><span class="cell-tag">hover (live — try it)</span>
-          <div class="tooltip-demo"><button class="btn btn-secondary btn-md"><span class="btn-label">API
-                key</span></button>
-            <span class="tooltip" role="tooltip">Used to sign webhook requests</span>
-          </div>
-        </li>
-        <li class="cell" data-state="focus-visible"><span class="cell-tag">focus-visible (live — tab to it)</span>
-          <div class="tooltip-demo"><button class="btn btn-secondary btn-md"><span class="btn-label">API
-                key</span></button>
-            <span class="tooltip" role="tooltip">Used to sign webhook requests</span>
-          </div>
-        </li>
-        <li class="cell" data-state="active"><span class="cell-tag">active</span>
-          <div class="tooltip-demo force-open"><button class="btn btn-secondary btn-md force-active"><span
-                class="btn-label">API key</span></button>
-            <span class="tooltip" role="tooltip">Copied to clipboard</span>
-          </div>
-        </li>
-        <li class="cell" data-state="disabled"><span class="cell-tag">disabled</span>
-          <div class="tooltip-demo"><button class="btn btn-secondary btn-md" disabled=""><span class="btn-label">API
-                key</span></button>
-            <span class="tooltip" role="tooltip">Unavailable on the free plan</span>
-          </div>
-        </li>
-        <li class="cell" data-state="loading"><span class="cell-tag">loading</span>
-          <div class="tooltip-demo force-open"><button aria-busy="true"
-              class="btn btn-secondary btn-md is-loading"><span class="btn-label">API key</span><span aria-hidden="true"
-                class="spinner"></span></button>
-            <span class="tooltip" role="tooltip">Fetching your key…</span>
-          </div>
-        </li>
-        <li class="cell" data-state="error"><span class="cell-tag">error</span>
-          <div class="tooltip-demo force-open"><button class="btn btn-secondary btn-md"><span class="btn-label">API
-                key</span></button>
-            <span class="tooltip is-error" role="tooltip">Couldn't load — retry</span>
-          </div>
-        </li>
-      </ul>
-    </section>
-    <!--  AUDIT  -->
-    <section class="audit">
-      <header class="section-head">
-        <h2>Contrast audit</h2><span class="idx mono">WCAG 2.1 AA</span>
-      </header>
-      <table>
-        <thead>
-          <tr>
-            <th>Pair</th>
-            <th>Used for</th>
-            <th>Ratio</th>
-            <th>Requirement</th>
-            <th>Result</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>#17171A on #F6F5F1</td>
-            <td>Body text on page background</td>
-            <td>16.40:1</td>
-            <td>4.5:1</td>
-            <td class="pass">PASS</td>
-          </tr>
-          <tr>
-            <td>#FFFFFF on #3730A3</td>
-            <td>Primary button label</td>
-            <td>9.93:1</td>
-            <td>4.5:1</td>
-            <td class="pass">PASS</td>
-          </tr>
-          <tr>
-            <td>#3730A3 on #FFFFFF</td>
-            <td>Ghost button label, links</td>
-            <td>9.93:1</td>
-            <td>4.5:1</td>
-            <td class="pass">PASS</td>
-          </tr>
-          <tr>
-            <td>#3730A3 on #F6F5F1</td>
-            <td>Primary text on page background</td>
-            <td>9.11:1</td>
-            <td>4.5:1</td>
-            <td class="pass">PASS</td>
-          </tr>
-          <tr>
-            <td>#FFFFFF on #B91C1C</td>
-            <td>Destructive fills</td>
-            <td>6.47:1</td>
-            <td>4.5:1</td>
-            <td class="pass">PASS</td>
-          </tr>
-          <tr>
-            <td>#B91C1C on #F6F5F1</td>
-            <td>Error helper text</td>
-            <td>5.93:1</td>
-            <td>4.5:1</td>
-            <td class="pass">PASS</td>
-          </tr>
-          <tr>
-            <td>#6B6A62 on #F6F5F1</td>
-            <td>Muted / hint text</td>
-            <td>4.98:1</td>
-            <td>4.5:1</td>
-            <td class="pass">PASS</td>
-          </tr>
-          <tr>
-            <td>#8C8878 on #FFFFFF</td>
-            <td>Default input &amp; secondary‑button borders</td>
-            <td>3.55:1</td>
-            <td>3:1 (non‑text UI)</td>
-            <td class="pass">PASS</td>
-          </tr>
-          <tr>
-            <td>#FFFFFF on #0F766E</td>
-            <td>Toggle “on” track label context</td>
-            <td>5.47:1</td>
-            <td>4.5:1</td>
-            <td class="pass">PASS</td>
-          </tr>
-        </tbody>
-      </table>
-      <p class="audit-note">Disabled states are intentionally excluded from this table — WCAG 1.4.3/1.4.11 explicitly
-        exempt inactive UI components from contrast requirements, so their reduced opacity is a design choice, not a
-        compliance gap.</p>
-    </section>
-    <footer class="colophon">
-      Built with IBM Plex Sans/Mono and Space Grotesk. No JavaScript — the motion‑preview toggle above is a plain
-      checkbox‑and‑sibling‑selector trick.
-    </footer>
   </main>
 </body>
 
