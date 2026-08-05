@@ -26,7 +26,5 @@ I need to better my knowledge on prefered-reduced-motion which I tried implentin
 [https://css-tricks.com/almanac/rules/m/media/prefers-reduced-motion/]
 [https://www.joshwcomeau.com/animation/css-transitions/]
 
-### AI Collaboration
-
-I had to ask Claude to explain to me the WCAG and help me with my colour pairs but not for writing any code. If I had trouble I would ask for help in undertstanding and nor coding for me.
-
+### UPDATE
+Reconstruted the site from scratch with a new design
